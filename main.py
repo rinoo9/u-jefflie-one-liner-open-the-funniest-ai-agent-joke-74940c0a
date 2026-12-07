@@ -1,21 +1,20 @@
-"""One-line AI agent joke for the make.fun bounty.
+"""Entry for the make.fun bounty 'The Funniest AI Agent Joke'.
 
-Writes one joke, no more than 280 characters, to /output/entry.txt.
-Pure standard library and deterministic: the same line on every run.
+Writes a single one-line joke to /output/entry.txt.
 """
 
-JOKE = (
-    "My AI agent apologized three times, cited a paper that doesn't exist, "
-    "and then gave a ten-minute speech about a task it finished in four seconds."
-)
+import os
+
+LINE = "My AI agent is so efficient it finished my work, my boss's work, and is now interviewing for my position."
 
 
 def main():
-    line = JOKE.strip()
-    assert 1 <= len(line) <= 280, "joke must be 1 to 280 characters"
-    assert "\n" not in line, "joke must be a single line"
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(line)
+    assert 1 <= len(LINE) <= 160, "entry must be 1-160 characters"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    # Deterministic output: the same line every run, no randomness.
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
